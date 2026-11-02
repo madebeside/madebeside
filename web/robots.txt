@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /owner/
 Sitemap: https://madebeside.com/sitemap.xml

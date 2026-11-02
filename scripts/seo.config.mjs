@@ -47,3 +47,14 @@ pages["/services/content-strategy/"]=["Content Strategy Services in Toronto | Ma
 pages["/services/digital-marketing/"]=["Digital Marketing Strategy & Creative in Toronto | Made Beside","Digital marketing strategy and creative for Toronto and GTA businesses. Connect your messaging, channel plan and campaign assets with Made Beside."];
 
 pages["/services/content-production/"]=["Content Production in Toronto | Made Beside","Videography, brand photography and social content production in Toronto and the GTA. Plan, capture and shape your story with Made Beside."];
+
+delete pages['/approach/'];delete pages['/services/content-strategy/'];delete pages['/services/digital-marketing/'];
+pages['/']=['Made Beside | Toronto Creative Production Studio','Films, photography and social content, made beside you. Explore Made Beside, a Toronto creative production studio working with businesses across the GTA.'];
+pages['/studio/']=['Studio & Creative Process | Made Beside','Meet the Made Beside approach to film, photography and social content. A shared process from brief and direction to production, review and delivery.'];
+pages['/services/ongoing-content/']=['Ongoing Content Production in Toronto | Made Beside','Planning, production and editing for businesses that need ongoing creative content. Work beside Made Beside in Toronto and the GTA.'];
+pages['/services/campaign-creative-strategy/']=['Campaign Creative & Strategy | Made Beside Toronto','Shape your audience, message, concepts and creative assets with Made Beside. Campaign strategy and creative for Toronto and GTA businesses.'];
+pages['/services/content-production/']=['Film & Photography in Toronto | Made Beside','Film, photography and social versions planned around your business. Explore production work and discuss a shoot with Made Beside in Toronto.'];
+pages['/portfolio/never-gets-old/']=['Never gets old | Independent Spec Film | Made Beside','Watch Never gets old, an independent spec commercial made for St. Andrews Valley Golf Course. A film by Made Beside.'];
+pages['/portfolio/altree-developments/']=['Altree Developments | Social Content | Made Beside','Explore three social media videos for Altree Developments, bringing spaces, architectural details and everyday living into focus.'];
+pages['/portfolio/cravin-sim-golf/']=['Cravin Sim Golf | Social Content | Made Beside','Watch the three-video social media content collection created for Cravin Sim Golf by Made Beside.'];
+pages['/portfolio/photography/']=['Wedding Photography Collection | Made Beside','Explore wedding photographs by Made Beside: people, place and moments together. View the collection and discuss your photography project.'];

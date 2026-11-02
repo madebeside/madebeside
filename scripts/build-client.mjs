@@ -4,7 +4,7 @@ import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {pages} from './seo.config.mjs';
 // Static policy and studio pages share the editorial edition's light identity.
-for(const route of ['privacy','terms','cookies','refunds','accessibility','studio']){
+for(const route of ['privacy','terms','cookies','refunds','accessibility','owner']){
  const file='web/'+route+'/index.html';
  let html=await readFile(file,'utf8');
  html=html.replace(/<link rel="icon"[^>]*>/g,'<link rel="icon" href="/favicon.png?v=mb2">');

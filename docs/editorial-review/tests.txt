@@ -1,0 +1,592 @@
+TAP version 13
+# Subtest: showcase playback reports pre-hydration failures and cleans up before a new source
+ok 1 - showcase playback reports pre-hydration failures and cleans up before a new source
+  ---
+  duration_ms: 1.3214
+  type: 'test'
+  ...
+# Subtest: scroll showcase selection owns automatic film playback across visibility and reduced motion
+ok 2 - scroll showcase selection owns automatic film playback across visibility and reduced motion
+  ---
+  duration_ms: 0.1461
+  type: 'test'
+  ...
+# Subtest: manual film playback supports play-pause-play while automatic motion stays paused
+ok 3 - manual film playback supports play-pause-play while automatic motion stays paused
+  ---
+  duration_ms: 0.1103
+  type: 'test'
+  ...
+# Subtest: an offscreen project stops explicit playback and a manually paused film stays paused
+ok 4 - an offscreen project stops explicit playback and a manually paused film stays paused
+  ---
+  duration_ms: 0.1259
+  type: 'test'
+  ...
+# Subtest: a failed CMS film without a poster retains an explanation and recovery actions
+ok 5 - a failed CMS film without a poster retains an explanation and recovery actions
+  ---
+  duration_ms: 37.4816
+  type: 'test'
+  ...
+# Subtest: editorial work preserves published content while excluding the wedding defaults
+ok 6 - editorial work preserves published content while excluding the wedding defaults
+  ---
+  duration_ms: 1.4885
+  type: 'test'
+  ...
+# Subtest: an empty editorial collection uses explicitly identified placeholders
+ok 7 - an empty editorial collection uses explicitly identified placeholders
+  ---
+  duration_ms: 0.3362
+  type: 'test'
+  ...
+# Subtest: centered projects resolve to full opacity without drift
+ok 8 - centered projects resolve to full opacity without drift
+  ---
+  duration_ms: 0.4594
+  type: 'test'
+  ...
+# Subtest: far projects stay bounded after large scroll jumps
+ok 9 - far projects stay bounded after large scroll jumps
+  ---
+  duration_ms: 0.1664
+  type: 'test'
+  ...
+# Subtest: project focus reverses with scrolling and pauses at full readability
+ok 10 - project focus reverses with scrolling and pauses at full readability
+  ---
+  duration_ms: 0.2958
+  type: 'test'
+  ...
+# Subtest: the scroll owner advances before scene subscribers even when registered later
+ok 11 - the scroll owner advances before scene subscribers even when registered later
+  ---
+  duration_ms: 0.7794
+  type: 'test'
+  ...
+# Subtest: cover crop fills landscape and portrait surfaces without stretching
+ok 12 - cover crop fills landscape and portrait surfaces without stretching
+  ---
+  duration_ms: 0.2316
+  type: 'test'
+  ...
+# Subtest: pointer displacement is local, bounded, and absent after pointer leave
+ok 13 - pointer displacement is local, bounded, and absent after pointer leave
+  ---
+  duration_ms: 0.2589
+  type: 'test'
+  ...
+# Subtest: gallery spring settles at the target and remains finite after a long frame
+ok 14 - gallery spring settles at the target and remains finite after a long frame
+  ---
+  duration_ms: 0.3543
+  type: 'test'
+  ...
+# Subtest: scroll scene progress reverses and stays bounded
+ok 15 - scroll scene progress reverses and stays bounded
+  ---
+  duration_ms: 0.1313
+  type: 'test'
+  ...
+# Subtest: public collection excludes placeholders, invalid entries and duplicate pieces
+ok 16 - public collection excludes placeholders, invalid entries and duplicate pieces
+  ---
+  duration_ms: 0.1623
+  type: 'test'
+  ...
+# Subtest: homepage honors portfolio-only and featured placement before applying the limit
+ok 17 - homepage honors portfolio-only and featured placement before applying the limit
+  ---
+  duration_ms: 0.211
+  type: 'test'
+  ...
+# Subtest: a paused short drag snaps the displayed photograph even when the index is unchanged
+ok 18 - a paused short drag snaps the displayed photograph even when the index is unchanged
+  ---
+  duration_ms: 0.1509
+  type: 'test'
+  ...
+# Subtest: a failed renderer leaves healthy subscribers running and invokes its fallback
+ok 19 - a failed renderer leaves healthy subscribers running and invokes its fallback
+  ---
+  duration_ms: 0.4778
+  type: 'test'
+  ...
+# Subtest: visible looping video resumes after backgrounding while manual playback stays paused
+ok 20 - visible looping video resumes after backgrounding while manual playback stays paused
+  ---
+  duration_ms: 0.9681
+  type: 'test'
+  ...
+# Subtest: the shared motion clock renders every display frame for smooth scrolling
+ok 21 - the shared motion clock renders every display frame for smooth scrolling
+  ---
+  duration_ms: 0.6079
+  type: 'test'
+  ...
+# Subtest: a longer page continues the same river instead of stretching earlier bends
+ok 22 - a longer page continues the same river instead of stretching earlier bends
+  ---
+  duration_ms: 2.916
+  type: 'test'
+  ...
+# Subtest: river ribbons remain connected and finite on phones and unusual dimensions
+ok 23 - river ribbons remain connected and finite on phones and unusual dimensions
+  ---
+  duration_ms: 0.7354
+  type: 'test'
+  ...
+# Subtest: cursor icons update at the exact pointer position without trailing or reappearing after leave
+ok 24 - cursor icons update at the exact pointer position without trailing or reappearing after leave
+  ---
+  duration_ms: 0.9948
+  type: 'test'
+  ...
+# Subtest: existing cursor actions resolve to compact icons rather than text badges
+ok 25 - existing cursor actions resolve to compact icons rather than text badges
+  ---
+  duration_ms: 0.1861
+  type: 'test'
+  ...
+# Subtest: native cursor hiding is restricted to the active custom-cursor scope
+ok 26 - native cursor hiding is restricted to the active custom-cursor scope
+  ---
+  duration_ms: 8.7856
+  type: 'test'
+  ...
+# Inquiry email not configured; brief remains saved
+# Subtest: consent required; minimal data; retry and conflict handling
+ok 27 - consent required; minimal data; retry and conflict handling
+  ---
+  duration_ms: 31.0925
+  type: 'test'
+  ...
+# Subtest: cross-origin, invalid, oversized and bot requests rejected
+ok 28 - cross-origin, invalid, oversized and bot requests rejected
+  ---
+  duration_ms: 6.0382
+  type: 'test'
+  ...
+# Inquiry email not configured; brief remains saved
+# Inquiry email not configured; brief remains saved
+# Inquiry email not configured; brief remains saved
+# Contact form storage unavailable
+# Subtest: rate limits and truthful unavailable response
+ok 29 - rate limits and truthful unavailable response
+  ---
+  duration_ms: 5.7608
+  type: 'test'
+  ...
+# Subtest: retention, policy routes, missing pages, security headers
+ok 30 - retention, policy routes, missing pages, security headers
+  ---
+  duration_ms: 3.3143
+  type: 'test'
+  ...
+# Inquiry email rejected; brief remains saved { status: 403 }
+# Subtest: notification saves first, sets reply-to, avoids duplicates and preserves briefs on email failure
+ok 31 - notification saves first, sets reply-to, avoids duplicates and preserves briefs on email failure
+  ---
+  duration_ms: 5.0899
+  type: 'test'
+  ...
+# Subtest: three featured projects are ordinary links, with spec attribution and no unverified metrics
+ok 32 - three featured projects are ordinary links, with spec attribution and no unverified metrics
+  ---
+  duration_ms: 41.934
+  type: 'test'
+  ...
+# Subtest: case studies have explicit manual playback and all expected films
+ok 33 - case studies have explicit manual playback and all expected films
+  ---
+  duration_ms: 39.0604
+  type: 'test'
+  ...
+# Subtest: consolidated URLs permanently redirect with queries, public studio is indexable and owner tools are retained
+ok 34 - consolidated URLs permanently redirect with queries, public studio is indexable and owner tools are retained
+  ---
+  duration_ms: 21.2076
+  type: 'test'
+  ...
+# Subtest: all local public links and referenced media resolve without a missing route
+ok 35 - all local public links and referenced media resolve without a missing route
+  ---
+  duration_ms: 383.8963
+  type: 'test'
+  ...
+# Subtest: Cravin has truthful project details and stays separate from illustrative placeholder results
+ok 36 - Cravin has truthful project details and stays separate from illustrative placeholder results
+  ---
+  duration_ms: 9.1192
+  type: 'test'
+  ...
+# Subtest: the selected video collection exposes three native videos with only custom play-pause controls
+ok 37 - the selected video collection exposes three native videos with only custom play-pause controls
+  ---
+  duration_ms: 1.1008
+  type: 'test'
+  ...
+# Subtest: the visible opening headline preserves the exact sentence across line breaks
+ok 38 - the visible opening headline preserves the exact sentence across line breaks
+  ---
+  duration_ms: 2.7207
+  type: 'test'
+  ...
+# Subtest: every visible reduced-motion preview remains exposed to assistive technology
+ok 39 - every visible reduced-motion preview remains exposed to assistive technology
+  ---
+  duration_ms: 3.1784
+  type: 'test'
+  ...
+# Subtest: the simplified showcase has three accessible expand controls and honest placeholder disclosure
+ok 40 - the simplified showcase has three accessible expand controls and honest placeholder disclosure
+  ---
+  duration_ms: 3.4784
+  type: 'test'
+  ...
+# Subtest: project fragments remain present without an obsolete header inset
+ok 41 - project fragments remain present without an obsolete header inset
+  ---
+  duration_ms: 11.0693
+  type: 'test'
+  ...
+# Subtest: opening retains the canvas text treatment and reviews are readable without moving ribbons
+ok 42 - opening retains the canvas text treatment and reviews are readable without moving ribbons
+  ---
+  duration_ms: 3.3839
+  type: 'test'
+  ...
+# Subtest: project descriptions and sample metrics accompany the preview without the hover instruction
+ok 43 - project descriptions and sample metrics accompany the preview without the hover instruction
+  ---
+  duration_ms: 3.674
+  type: 'test'
+  ...
+# Subtest: Peter leads the reviews and the remaining placeholders stay labelled
+ok 44 - Peter leads the reviews and the remaining placeholders stay labelled
+  ---
+  duration_ms: 3.6791
+  type: 'test'
+  ...
+# Subtest: project previews and the top rail both provide explicit project selection
+ok 45 - project previews and the top rail both provide explicit project selection
+  ---
+  duration_ms: 3.4756
+  type: 'test'
+  ...
+# Subtest: supporting routes retain useful content while using distinct page worlds
+ok 46 - supporting routes retain useful content while using distinct page worlds
+  ---
+  duration_ms: 66.3058
+  type: 'test'
+  ...
+# Subtest: supporting pages retain each deliverable in the new layered playbook and cover the introduction
+ok 47 - supporting pages retain each deliverable in the new layered playbook and cover the introduction
+  ---
+  duration_ms: 5.6496
+  type: 'test'
+  ...
+# Subtest: Never gets old is project two with factual numeric details and no invented results
+ok 48 - Never gets old is project two with factual numeric details and no invented results
+  ---
+  duration_ms: 2.8519
+  type: 'test'
+  ...
+# Subtest: Altree collection includes all supplied Vimeo IDs and exact supplied results
+ok 49 - Altree collection includes all supplied Vimeo IDs and exact supplied results
+  ---
+  duration_ms: 0.6951
+  type: 'test'
+  ...
+# Subtest: touch and pen leave events cannot dismiss a tap-opened menu
+ok 50 - touch and pen leave events cannot dismiss a tap-opened menu
+  ---
+  duration_ms: 0.5385
+  type: 'test'
+  ...
+# Subtest: owner-only writes, private drafts, publication, archive, and persisted metadata
+ok 51 - owner-only writes, private drafts, publication, archive, and persisted metadata
+  ---
+  duration_ms: 41.3022
+  type: 'test'
+  ...
+# Subtest: file type, alt text and speech captions validated
+ok 52 - file type, alt text and speech captions validated
+  ---
+  duration_ms: 3.5988
+  type: 'test'
+  ...
+# Subtest: only one reel video plays, with an explicit second click pausing it
+ok 53 - only one reel video plays, with an explicit second click pausing it
+  ---
+  duration_ms: 1.9518
+  type: 'test'
+  ...
+# Subtest: leaving the project cancels an in-flight play request and never resumes audio
+ok 54 - leaving the project cancels an in-flight play request and never resumes audio
+  ---
+  duration_ms: 0.2317
+  type: 'test'
+  ...
+# Subtest: failed playback leaves the play control usable and reports the affected video
+ok 55 - failed playback leaves the play control usable and reports the affected video
+  ---
+  duration_ms: 0.1811
+  type: 'test'
+  ...
+# Subtest: an older play request cannot stop a newer request for the same video
+ok 56 - an older play request cannot stop a newer request for the same video
+  ---
+  duration_ms: 0.1468
+  type: 'test'
+  ...
+# Subtest: the same play control can recover after a native media error
+ok 57 - the same play control can recover after a native media error
+  ---
+  duration_ms: 0.1462
+  type: 'test'
+  ...
+# Subtest: reel positions wrap so the focused video has one neighbour on either side
+ok 58 - reel positions wrap so the focused video has one neighbour on either side
+  ---
+  duration_ms: 0.1098
+  type: 'test'
+  ...
+# Subtest: Cravin is the first project with three films, preserving its label and marking remaining studies
+ok 59 - Cravin is the first project with three films, preserving its label and marking remaining studies
+  ---
+  duration_ms: 2.1892
+  type: 'test'
+  ...
+# Subtest: pointer waves decay fully and remain bounded when several overlap
+ok 60 - pointer waves decay fully and remain bounded when several overlap
+  ---
+  duration_ms: 3.1886
+  type: 'test'
+  ...
+# Subtest: a wave reaches points outward from the pointer before fading
+ok 61 - a wave reaches points outward from the pointer before fading
+  ---
+  duration_ms: 0.2727
+  type: 'test'
+  ...
+# Subtest: brand blob variants are distinct, finite and bounded across motion
+ok 62 - brand blob variants are distinct, finite and bounded across motion
+  ---
+  duration_ms: 3.0996
+  type: 'test'
+  ...
+# Subtest: scribble topics resolve to relevant artwork
+ok 63 - scribble topics resolve to relevant artwork
+  ---
+  duration_ms: 0.4529
+  type: 'test'
+  ...
+# Subtest: opening scales at different rates and reverses
+ok 64 - opening scales at different rates and reverses
+  ---
+  duration_ms: 1.0899
+  type: 'test'
+  ...
+# Subtest: showcase reaches exactly three states across large jumps
+ok 65 - showcase reaches exactly three states across large jumps
+  ---
+  duration_ms: 0.9202
+  type: 'test'
+  ...
+# Subtest: entrance skips deep links and restored scroll
+ok 66 - entrance skips deep links and restored scroll
+  ---
+  duration_ms: 0.2427
+  type: 'test'
+  ...
+# Subtest: denied storage does not prevent entrance completion
+ok 67 - denied storage does not prevent entrance completion
+  ---
+  duration_ms: 0.4252
+  type: 'test'
+  ...
+# Subtest: public pages have unique server-delivered metadata and valid structured data
+ok 68 - public pages have unique server-delivered metadata and valid structured data
+  ---
+  duration_ms: 337.9436
+  type: 'test'
+  ...
+# Subtest: sitemap, crawler controls, archived pages and URL normalization
+ok 69 - sitemap, crawler controls, archived pages and URL normalization
+  ---
+  duration_ms: 11.1625
+  type: 'test'
+  ...
+# Subtest: production domain and path redirects preserve query strings
+ok 70 - production domain and path redirects preserve query strings
+  ---
+  duration_ms: 0.6293
+  type: 'test'
+  ...
+# Subtest: initial HTML includes headings, service content, navigation and inquiry fields
+ok 71 - initial HTML includes headings, service content, navigation and inquiry fields
+  ---
+  duration_ms: 4.4472
+  type: 'test'
+  ...
+# Subtest: published project content is rendered safely; private drafts stay private
+ok 72 - published project content is rendered safely; private drafts stay private
+  ---
+  duration_ms: 7.2797
+  type: 'test'
+  ...
+# Subtest: native static asset delivery preserves bytes and HEAD avoids reading assets
+ok 73 - native static asset delivery preserves bytes and HEAD avoids reading assets
+  ---
+  duration_ms: 6.5255
+  type: 'test'
+  ...
+# Subtest: policy pages use the shared editorial footer with all site destinations
+ok 74 - policy pages use the shared editorial footer with all site destinations
+  ---
+  duration_ms: 1.6144
+  type: 'test'
+  ...
+# Subtest: a delayed shorter portfolio response preserves a valid timeline selection
+ok 75 - a delayed shorter portfolio response preserves a valid timeline selection
+  ---
+  duration_ms: 0.5952
+  type: 'test'
+  ...
+# Subtest: arrow navigation follows the focused tile after hover selected a different film
+ok 76 - arrow navigation follows the focused tile after hover selected a different film
+  ---
+  duration_ms: 0.1357
+  type: 'test'
+  ...
+# Subtest: each displayed project has distinct illustrative metrics
+ok 77 - each displayed project has distinct illustrative metrics
+  ---
+  duration_ms: 0.2806
+  type: 'test'
+  ...
+# Subtest: Made Beside room motion is bounded, reversible and static for reduced motion
+ok 78 - Made Beside room motion is bounded, reversible and static for reduced motion
+  ---
+  duration_ms: 0.6823
+  type: 'test'
+  ...
+# Subtest: time input remains finite and bounded, including failed input
+ok 79 - time input remains finite and bounded, including failed input
+  ---
+  duration_ms: 0.7031
+  type: 'test'
+  ...
+# Subtest: drag movement clamps both axes and does not mutate the arrangement
+ok 80 - drag movement clamps both axes and does not mutate the arrangement
+  ---
+  duration_ms: 0.6539
+  type: 'test'
+  ...
+# Subtest: overlapping clips show the higher track, and gaps show no film
+ok 81 - overlapping clips show the higher track, and gaps show no film
+  ---
+  duration_ms: 0.1511
+  type: 'test'
+  ...
+# Subtest: keyboard editing produces the same bounded movement as dragging
+ok 82 - keyboard editing produces the same bounded movement as dragging
+  ---
+  duration_ms: 0.1061
+  type: 'test'
+  ...
+# Subtest: reset yields fresh independent clips and absent ids are harmless
+ok 83 - reset yields fresh independent clips and absent ids are harmless
+  ---
+  duration_ms: 0.1188
+  type: 'test'
+  ...
+# Subtest: timecode uses a stable 30-frame clock
+ok 84 - timecode uses a stable 30-frame clock
+  ---
+  duration_ms: 0.114
+  type: 'test'
+  ...
+# Subtest: playback follows wall time at 60, 30 and 20 frames per second
+ok 85 - playback follows wall time at 60, 30 and 20 frames per second
+  ---
+  duration_ms: 0.2099
+  type: 'test'
+  ...
+# Subtest: irregular frame gaps advance elapsed time and invalid intervals stay safe
+ok 86 - irregular frame gaps advance elapsed time and invalid intervals stay safe
+  ---
+  duration_ms: 0.0767
+  type: 'test'
+  ...
+# Subtest: trimming preserves source bounds and keeps the opposite edge fixed
+ok 87 - trimming preserves source bounds and keeps the opposite edge fixed
+  ---
+  duration_ms: 0.1883
+  type: 'test'
+  ...
+# Subtest: splitting joins the exact source frames and rejects tiny pieces
+ok 88 - splitting joins the exact source frames and rejects tiny pieces
+  ---
+  duration_ms: 0.2105
+  type: 'test'
+  ...
+# Subtest: adding and duplicating use independent instances of bounded real placeholder sources
+ok 89 - adding and duplicating use independent instances of bounded real placeholder sources
+  ---
+  duration_ms: 0.1729
+  type: 'test'
+  ...
+# Subtest: hidden layers reveal the next underlying clip and all-hidden yields a gap
+ok 90 - hidden layers reveal the next underlying clip and all-hidden yields a gap
+  ---
+  duration_ms: 0.0821
+  type: 'test'
+  ...
+# Subtest: snapping can be disabled for frame-level editing and shuffle changes the cut
+ok 91 - snapping can be disabled for frame-level editing and shuffle changes the cut
+  ---
+  duration_ms: 0.1863
+  type: 'test'
+  ...
+# Subtest: undo and redo restore complete edits without creating no-op history
+ok 92 - undo and redo restore complete edits without creating no-op history
+  ---
+  duration_ms: 0.8342
+  type: 'test'
+  ...
+# Subtest: playback speed scales elapsed time while invalid rates use normal speed
+ok 93 - playback speed scales elapsed time while invalid rates use normal speed
+  ---
+  duration_ms: 0.0725
+  type: 'test'
+  ...
+# Subtest: identical overlaps play the top visible instance and preserve every buried clip
+ok 94 - identical overlaps play the top visible instance and preserve every buried clip
+  ---
+  duration_ms: 0.1206
+  type: 'test'
+  ...
+# Subtest: minimum-duration films use compact controls at either zoom limit
+ok 95 - minimum-duration films use compact controls at either zoom limit
+  ---
+  duration_ms: 0.0798
+  type: 'test'
+  ...
+# Subtest: cancelling a held drag before undo or reset makes its later release inert
+ok 96 - cancelling a held drag before undo or reset makes its later release inert
+  ---
+  duration_ms: 0.7589
+  type: 'test'
+  ...
+1..96
+# tests 96
+# suites 0
+# pass 96
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 646.6097

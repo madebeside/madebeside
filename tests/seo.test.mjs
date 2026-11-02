@@ -19,7 +19,7 @@ test('sitemap, crawler controls, archived pages and URL normalization',async()=>
  const sitemap=await worker.fetch(new Request(origin+'/sitemap.xml'),{});assert.equal(sitemap.status,200);assert.match(sitemap.headers.get('content-type'),/application\/xml/);const xml=await sitemap.text();assert.equal((xml.match(/<loc>/g)||[]).length,Object.keys(pages).length);
  for(const route of Object.keys(pages))assert.ok(xml.includes('<loc>'+origin+route+'</loc>'));
  const robots=await worker.fetch(new Request(origin+'/robots.txt'),{});assert.equal(robots.status,200);assert.ok((await robots.text()).includes('Sitemap: '+origin+'/sitemap.xml'));
- for(const route of ['/studio/','/iterations/original/','/market/','/not-a-page/']){const r=await worker.fetch(new Request(origin+route),{});assert.match(r.headers.get('x-robots-tag'),/noindex/);}
+ for(const route of ['/owner/','/iterations/original/','/market/','/not-a-page/']){const r=await worker.fetch(new Request(origin+route),{});assert.match(r.headers.get('x-robots-tag'),/noindex/);}
  const redirect=await worker.fetch(new Request(origin+'/capabilities/index.html'),{});assert.equal(redirect.status,308);assert.equal(redirect.headers.get('location'),'/capabilities/');
 });
 
@@ -39,7 +39,7 @@ test('initial HTML includes headings, service content, navigation and inquiry fi
  for(const route of Object.keys(pages)){
   const html=await(await worker.fetch(new Request(origin+route),{})).text();
   assert.match(html,/<h1[ >]/);assert.match(html,/href="\/contact\//);
-  if(route.startsWith('/services/')){assert.match(html,/Toronto/);assert.match(html,/class="plain-answer"/);assert.match(html,/<h3>/);assert.match(html,/world-process/);assert.ok(!html.includes('<details>'));}
+  if(route.startsWith('/services/')){assert.match(html,/Toronto/);assert.match(html,/class="service-details"/);assert.match(html,/<h3>/);assert.match(html,/<summary>/);}
   if(route==='/contact/')assert.match(html,/<form/);
  }
 });
@@ -80,10 +80,10 @@ test('policy pages use the shared editorial footer with all site destinations',a
   const html=await(await worker.fetch(new Request(origin+route),{})).text();
   const footer=html.match(/<footer[\s\S]*?<\/footer>/)?.[0];
   assert.ok(footer,'footer on '+route);
-  assert.match(footer,/archive-footer editorial-footer/);
-  for(const href of ['/','/portfolio/','/capabilities/','/approach/','/contact/','/privacy/','/terms/','/cookies/','/refunds/','/accessibility/'])assert.ok(footer.includes('href="'+href+'"'),route+' footer links to '+href);
-  assert.match(footer,/elastic-wordmark/);
-  assert.match(html,/aria-label="Open navigation"/);
+  assert.match(footer,/site-footer/);
+  for(const href of ['/portfolio/','/capabilities/','/studio/','/contact/','/privacy/','/terms/','/cookies/','/refunds/','/accessibility/'])assert.ok(footer.includes('href="'+href+'"'),route+' footer links to '+href);
+  assert.match(footer,/hello@madebeside.com/);
+  assert.match(html,/aria-controls="site-nav"/);
   assert.match(html,/class="editorial-policy"/);
   assert.doesNotMatch(html,/Send a hello|policy-dark-v3\.css/);
  }

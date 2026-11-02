@@ -34,6 +34,9 @@ export function createWorker(assets,renderPage){
   return {async fetch(request,env,ctx){
     const url=new URL(request.url);const now=Date.now();
     if(['madebeside.com','www.madebeside.com'].includes(url.hostname)&&(url.protocol!=='https:'||url.hostname!=='madebeside.com')){url.protocol='https:';url.hostname='madebeside.com';url.port='';return new Response(null,{status:308,headers:{...SECURITY,Location:url.href}});}
+    const redirects={'/approach':'/studio/','/services/content-strategy':'/services/campaign-creative-strategy/','/services/digital-marketing':'/services/campaign-creative-strategy/'};
+    const destination=redirects[url.pathname.replace(/\/$/,'')];
+    if(destination)return new Response(null,{status:301,headers:{...SECURITY,Location:destination+url.search}});
     const portfolioResponse=await portfolioRoute(request,env);if(portfolioResponse)return portfolioResponse;
     if(env.DB&&now-lastCleanup>3600000){lastCleanup=now;const cleanup=inquiryStore(env).purge(now).catch(()=>{lastCleanup=0;console.error('Inquiry retention cleanup failed');});if(ctx?.waitUntil)ctx.waitUntil(cleanup);else await cleanup;}
     if(url.pathname==='/api/contact'){
@@ -67,6 +70,6 @@ export function createWorker(assets,renderPage){
     if(renderPage&&env.DB&&['/','/portfolio/'].includes(pathname)&&request.method==='GET'){
       try{const result=await portfolioRoute(new Request(url.origin+'/api/portfolio'),env);if(result.ok){const {items}=await result.json();if(items?.length){const html=await new Response(body).text();body=html;const data=JSON.stringify(items).replaceAll('<','\\u003c');const updated=html.replace(/<!--app-start-->[\s\S]*?<!--app-end-->/,()=>'<!--app-start-->'+renderPage(pathname,items)+'<!--app-end-->').replace('</body>',()=>'<script type="application/json" id="initial-portfolio">'+data+'</script></body>');body=updated;}}}catch{console.error('Initial portfolio rendering unavailable');}
     }
-    return new Response(body,{status,headers:{...SECURITY,...((status===404||/^\/(studio|iterations|postal|market)(\/|$)/.test(pathname))?{'X-Robots-Tag':'noindex, follow'}:{}),'Content-Type':asset.type,'Cache-Control':(asset.type.startsWith('text/html')||asset.type.startsWith('text/css'))?'no-cache':'public, max-age=3600'}});
+    return new Response(body,{status,headers:{...SECURITY,...((status===404||/^\/(owner|iterations|postal|market)(\/|$)/.test(pathname))?{'X-Robots-Tag':'noindex, follow'}:{}),'Content-Type':asset.type,'Cache-Control':(asset.type.startsWith('text/html')||asset.type.startsWith('text/css'))?'no-cache':'public, max-age=3600'}});
   }};
 }
