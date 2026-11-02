@@ -6,3 +6,6 @@
 .exp-window iframe{position:absolute;left:50%;top:50%;width:max(100%,177.8vh);height:max(100%,56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none}.exp-preview-control{position:absolute;bottom:24px;left:44%;z-index:9;background:#ededdf;border:0;padding:8px 12px;font-size:11px}.spatial-word{max-width:100%;overflow-wrap:anywhere;font-size:clamp(70px,13vw,210px)}@media(max-width:767px){.exp-preview-control{bottom:66px;left:20px;font-size:10px}.spatial-word{font-size:65px}}
 
 .site-header .wordmark img{display:block;width:36px;height:36px;object-fit:contain;filter:brightness(0)}.site-header .wordmark::after{content:none}
+
+.site-header .wordmark img{filter:grayscale(1) brightness(1.5) invert(1) contrast(6);mix-blend-mode:multiply;width:46px;height:46px;margin-left:-5px}.site-header .wordmark{height:36px}
+
