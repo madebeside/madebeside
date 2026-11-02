@@ -3,7 +3,7 @@ import {hydrateRoot,createRoot} from 'react-dom/client';
 import App from './App';
 import {config} from './config';
 import './editorial/editorial.css';
-import './editorial/moving.css';
+import './editorial/experimental.css';
 document.documentElement.style.setProperty('--green',config.accent);
 const initial=document.getElementById('initial-portfolio');
 const root=document.getElementById('root');

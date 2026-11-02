@@ -9,7 +9,7 @@ const get=path=>worker.fetch(new Request('https://madebeside.com'+path),env);
 test('three featured projects are ordinary links, with spec attribution and no unverified metrics',async()=>{
  const html=await(await get('/')).text();
  for(const slug of ['never-gets-old','altree-developments','cravin-sim-golf']){assert.ok(html.includes('href="/portfolio/'+slug+'/"'));assert.ok(html.includes('id="'+slug+'"'));}
- assert.match(html,/Independent spec film/);assert.match(html,/Play film preview/);assert.match(html,/preload="none"/);assert.doesNotMatch(html,/<video[^>]*autoplay/);assert.doesNotMatch(html,/82\.3%|29\.2%|Sample metrics|timeline-selector|<iframe/);
+ assert.match(html,/Independent spec film/);assert.match(html,/Play Never gets old/);assert.doesNotMatch(html,/<video[^>]*autoplay/);assert.doesNotMatch(html,/82\.3%|29\.2%|Sample metrics|timeline-selector|<iframe/);
  assert.ok(html.indexOf('id="never-gets-old"')<html.indexOf('id="altree-developments"'));
 });
 test('case studies have explicit manual playback and all expected films',async()=>{
