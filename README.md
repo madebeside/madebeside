@@ -1,6 +1,6 @@
 # Made Beside website
 
-Current edition: Made Beside portfolio and agency website, with DM Sans, a hover-driven film timeline, static client perspectives, and distinct supporting-page grids with brand-shaped dot fields and contextual scribble icons.
+The public homepage and five policy pages are built from `studio-site/`. The Worker continues to serve the existing portfolio, service pages, inquiry endpoint, and owner tools.
 
 ## Run locally
 
@@ -22,7 +22,7 @@ Keep the existing database, storage, owner authentication and inquiry configurat
 
 ## Current source
 
-- Homepage: `client/archive/ArchiveHome.jsx`, `EditingShowcase.jsx`, `ReviewSpread.jsx` and associated styles.
+- Homepage: `studio-site/components/home/Homepage.tsx`. Policy documents and shared policy styles are in `studio-site/public/`.
 - Supporting pages: `ArchivePages.jsx`, `ReferenceLayout.jsx`, `MadeRoom.jsx`, `aspen-pages.css`.
 - Brand dot fields and scribbles: `AspenGeometry.jsx`, `scribble-art.js`.
 - Service copy: `client/services.js`.

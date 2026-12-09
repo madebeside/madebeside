@@ -1,0 +1,20 @@
+{
+  "@fontsource-variable/geist": "fontsource/font-files",
+  "@fontsource-variable/sora": "fontsource/font-files",
+  "@tailwindcss/vite": "tailwindlabs/tailwindcss",
+  "@types/node": "DefinitelyTyped/DefinitelyTyped",
+  "@types/react": "DefinitelyTyped/DefinitelyTyped",
+  "@types/react-dom": "DefinitelyTyped/DefinitelyTyped",
+  "@vitejs/plugin-react": "vitejs/vite-plugin-react",
+  "class-variance-authority": "joe-bell/cva",
+  "clsx": "lukeed/clsx",
+  "gsap": "greensock/GSAP",
+  "lucide-react": "lucide-icons/lucide",
+  "motion": "motiondivision/motion",
+  "react": "react/react",
+  "react-dom": "react/react",
+  "tailwind-merge": "dcastil/tailwind-merge",
+  "tailwindcss": "tailwindlabs/tailwindcss",
+  "typescript": "microsoft/TypeScript",
+  "vite": "vitejs/vite"
+}

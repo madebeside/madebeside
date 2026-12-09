@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="wash" x2=".85" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#ffede0" stop-opacity=".25"/>
+      <stop offset=".33" stop-color="#ffab76" stop-opacity=".18"/>
+      <stop offset=".65" stop-color="#e96519" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ffc2a1" stop-opacity=".38"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1=".2" x2=".92" y2=".8">
+      <stop stop-color="#fff7ee" stop-opacity=".82"/>
+      <stop offset=".22" stop-color="#ffc19c"/>
+      <stop offset=".48" stop-color="#ff702b"/>
+      <stop offset=".72" stop-color="#f85b12"/>
+      <stop offset=".91" stop-color="#ffbc93"/>
+      <stop offset="1" stop-color="#fffaf3"/>
+    </linearGradient>
+    <filter id="bloom" x="-35%" y="-40%" width="170%" height="180%"><feGaussianBlur stdDeviation="42"/></filter>
+    <filter id="soft" x="-25%" y="-35%" width="150%" height="170%"><feGaussianBlur stdDeviation="16"/></filter>
+    <path id="flow" d="M-340 585 C-85 750 214 732 300 585 C411 390 108 359 124 172 C143 -42 546 -148 780 -19 C1013 112 896 240 1127 260 C1402 285 1610 40 1434 -86 M309 1126 C398 837 959 1002 1061 720 C1144 492 846 522 932 369 C1037 179 1427 397 1726 268"/>
+  </defs>
+  <path fill="url(#wash)" d="M0 0h1600v1000H0z"/>
+  <g fill="none" stroke-linecap="round">
+    <use href="#flow" stroke="url(#ribbon)" stroke-width="202" filter="url(#bloom)" opacity=".82"/>
+    <use href="#flow" stroke="url(#ribbon)" stroke-width="66" filter="url(#soft)" opacity=".73"/>
+    <path d="M-220 604 C23 747 221 683 276 583 C367 419 84 359 98 177 C112 8 309 -57 539 -70 M532 1027 C734 932 1003 938 1081 727 C1161 514 874 502 957 373 C1050 231 1371 401 1629 311" stroke="#fff5e9" stroke-width="26" opacity=".63" filter="url(#soft)"/>
+  </g>
+</svg>

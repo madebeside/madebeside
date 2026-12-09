@@ -1,0 +1,15 @@
+{
+  "name": "madebeside-site-health",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "madebeside.com/_site/error", "zone_name": "madebeside.com" },
+    { "pattern": "www.madebeside.com/_site/error", "zone_name": "madebeside.com" }
+  ],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "ratelimits": [
+    { "name": "ERROR_LIMIT", "namespace_id": "120812", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "observability": { "logs": { "enabled": true, "invocation_logs": false } }
+}

@@ -38,7 +38,7 @@ test('production domain and path redirects preserve query strings',async()=>{
 test('initial HTML includes headings, service content, navigation and inquiry fields',async()=>{
  for(const route of Object.keys(pages)){
   const html=await(await worker.fetch(new Request(origin+route),{})).text();
-  assert.match(html,/<h1[ >]/);assert.match(html,/href="\/contact\//);
+  assert.match(html,/<h1[ >]/);assert.match(html,/href="(?:https:\/\/madebeside\.com)?\/contact\//);
   if(route.startsWith('/services/')){assert.match(html,/Toronto/);assert.match(html,/class="service-details"/);assert.match(html,/<h3>/);assert.match(html,/<summary>/);}
   if(route==='/contact/')assert.match(html,/<form/);
  }
@@ -75,16 +75,18 @@ test('native static asset delivery preserves bytes and HEAD avoids reading asset
  assert.ok(unavailable.headers.get('Content-Security-Policy'));
 });
 
-test('policy pages use the shared editorial footer with all site destinations',async()=>{
+test('policy pages share the studio navigation and link to every policy and supporting page',async()=>{
  for(const route of ['/privacy/','/terms/','/cookies/','/refunds/','/accessibility/']){
-  const html=await(await worker.fetch(new Request(origin+route),{})).text();
+  const response=await worker.fetch(new Request(origin+route),{});
+  assert.equal(response.status,200);
+  const html=await response.text();
+  assert.ok(html.includes('href="/policies.css"'));
+  assert.ok(html.includes('href="'+route+'" aria-current="page"'));
   const footer=html.match(/<footer[\s\S]*?<\/footer>/)?.[0];
   assert.ok(footer,'footer on '+route);
-  assert.match(footer,/forest-footer/);
-  for(const href of ['/portfolio/','/capabilities/','/studio/','/contact/','/privacy/','/terms/','/cookies/','/refunds/','/accessibility/'])assert.ok(footer.includes('href="'+href+'"'),route+' footer links to '+href);
   assert.match(footer,/hello@madebeside.com/);
-  assert.match(html,/aria-controls="mobile-links"/);
-  assert.match(html,/class="editorial-policy"/);
-  assert.doesNotMatch(html,/Send a hello|policy-dark-v3\.css/);
+  assert.ok(footer.includes('href="/"'));
+  for(const href of ['/portfolio/','/capabilities/','/studio/','/contact/']) assert.ok(footer.includes('href="'+href+'"'));
+  for(const href of ['/privacy/','/terms/','/cookies/','/refunds/','/accessibility/']) assert.ok(html.includes('href="'+href+'"'));
  }
 });

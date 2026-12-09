@@ -1,0 +1,35 @@
+{
+  "name": "halation-journal",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node ops/check-release.mjs && tsc --noEmit && vite build && node ops/check-release.mjs --dist",
+    "check:security": "node ops/check-release.mjs && npm audit --audit-level=low && npm audit signatures && node --test ops/test-health.mjs ops/test-security.mjs && npm run build",
+    "preview": "vite preview",
+    "check:uptime": "node ops/check-uptime.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/sora": "5.3.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.89.0",
+    "motion": "15.0.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwind-merge": "^3.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "tailwindcss": "^4.1.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  }
+}
