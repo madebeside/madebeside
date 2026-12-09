@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node ops/check-release.mjs && tsc --noEmit && vite build && node ops/check-release.mjs --dist",
+    "build": "node ops/check-release.mjs && tsc --noEmit && vite build && node ops/prerender.mjs && node ops/check-release.mjs --dist",
     "check:security": "node ops/check-release.mjs && npm audit --audit-level=low && npm audit signatures && node --test ops/test-health.mjs ops/test-security.mjs && npm run build",
     "preview": "vite preview",
     "check:uptime": "node ops/check-uptime.mjs"

@@ -27,7 +27,7 @@ const photos = [
 ].map(([image,title])=>({image,title}))
 const services = [
   ["Videography","video-camera","We plan the shoot, direct on set, and capture the footage your campaign needs."],
-  ["Advertising","advertising","We create and manage ad campaigns, testing creative and adjusting spend across platforms."],
+  ["Advertising","advertising","We shape campaign concepts, copy and visuals for ads across your chosen channels."],
   ["Editing","video-editing","We shape footage into a finished story with pacing, colour, and sound for each channel."],
   ["Strategy","content","We work with your team to define the audience, message, and plan behind each campaign."],
   ["Photography","photography","We photograph the people, places, and products that give your brand its own point of view."],
@@ -41,10 +41,11 @@ const projectList=[
   ["Black & McDonald","linda-poster.webp","linda-preview.mp4"],["Altree Developments","altree-2.webp","altree-2.mp4"],
   ["Cravin Sim Golf","cravin-1.webp","cravin-1.mp4"],["St. Andrews","standrews-poster.webp","standrews-hero.mp4"]
 ]
-const projectCaptions = ["Brand film", "Sounds of Luxury", "Sim golf film", "Never gets old"]
+const projectCaptions = ["Brand film", "Sounds of Luxury", "Indoor golf series", "Independent spec film"]
+const projectPages = [null, "/portfolio/altree-developments/", "/portfolio/cravin-sim-golf/", "/portfolio/never-gets-old/"]
 const projectItems = projectList.map(([title, poster, film], i) => ({
   title, src: "/work/" + poster, alt: "Film still from " + title,
-  meta: projectCaptions[i], href: "/work/" + film,
+  meta: projectCaptions[i], href: projectPages[i] ?? "/work/" + film,
 }))
 const excerpts = [
   "Made Beside can be an absolute game-changer for your brand.",
@@ -61,7 +62,7 @@ function Projects({ close, initial }: { close:()=>void; initial:number }) {
   useEffect(()=>{ const node=dialog.current!; node.showModal(); const overflow=document.body.style.overflow; document.body.style.overflow="hidden"; return ()=>{ node.close(); document.body.style.overflow=overflow } },[])
   const [name,poster,film]=projectList[active]
   return <dialog className="projects-dialog" ref={dialog} onClose={close} aria-labelledby="project-title" onClick={e=>{if(e.target===e.currentTarget) close()}}>
-    <div><header><h2 id="project-title">Projects</h2><button onClick={close} aria-label="Close projects">×</button></header>
+    <div><header><h2 id="project-title">{projectItems[active].href.startsWith("/portfolio/") ? <a href={projectItems[active].href} aria-label={"View "+name+" case study"}>{active===3 ? "Independent spec film" : "View case study"}</a> : "Projects"}</h2><button onClick={close} aria-label="Close projects">×</button></header>
     <ProjectFilm key={film} name={name} poster={poster} film={film}/>
     <div className="project-options">{projectList.map(([title],i)=><button key={title} aria-pressed={i===active} onClick={()=>setActive(i)}>{title}</button>)}</div></div>
   </dialog>
@@ -107,9 +108,9 @@ function About() {
   </section>
 }
 const metrics = [
-  { value:82, suffix:"%", label:"Increased Engagement" },
-  { value:100, suffix:"%", label:"Client satisfaction rate" },
-  { value:500, suffix:"+", label:"Hours of saved time" }
+  { value:3, suffix:"", label:"Social films for Altree" },
+  { value:3, suffix:"", label:"Social films for Cravin" },
+  { value:1, suffix:"", label:"Independent golf spec film" }
 ]
 function Testimonials() {
   const [index,setIndex]=useState(0)
@@ -167,7 +168,9 @@ function Services() {
         className="service-deal"><div className="deal-heading">{heading}</div></CardDeal>}
   </section>
 }
-export function Homepage() {
+export function Homepage({initialYear = new Date().getFullYear()}: {initialYear?:number} = {}) {
+  const [year,setYear]=useState(initialYear)
+  useEffect(()=>setYear(new Date().getFullYear()),[])
   const [project,setProject]=useState<number|null>(null)
   return <>
     <main><Hero openProjects={()=>setProject(0)}/><About/><Testimonials/><Mission/><Services/>
@@ -181,19 +184,26 @@ export function Homepage() {
     <PrismSilkFooter
       name="MadeBeside" brandHref="#top"
       logo={<img src="/hero-mark.png" alt="" width={30} height={30}/>}
-      tagline="The best things are always MadeBeside (you)."
+      tagline="Toronto studio for film, photography and social content."
       preset="ember" fontFamily="Satoshi, Arial, sans-serif"
       palette={{paperTop:"#ffffff", paperLow:"#f4e6d9", glow:"#efbb97", ink:"#262626", muted:"#58473e",
         silk:["#de5214","#ff8143","#f6bf8c","#963507","#56250f"]}}
       grain={.32} grainSize={1.4}
       columns={[
         {title:"Studio", links:[{label:"About",href:"#about"},{label:"Projects",href:"#projects"},{label:"Testimonials",href:"#test-title"},{label:"Our mission",href:"#mission"}]},
-        {title:"Services", links:services.map(([label],i)=>({label,href:"#"+serviceId(i)}))},
+        {title:"Services", links:[
+          {label:"Videography",href:"/services/content-production/"},
+          {label:"Campaign creative",href:"/services/campaign-creative-strategy/"},
+          {label:"Ongoing content",href:"/services/ongoing-content/"},
+          {label:"Strategy",href:"/services/campaign-creative-strategy/"},
+          {label:"Photography",href:"/services/content-production/"},
+          {label:"Social media management",href:"/services/social-media-management/"}
+        ]},
         {title:"Contact", links:[{label:"hello@madebeside.com",href:"mailto:hello@madebeside.com"},{label:"647 928 6925",href:"tel:+16479286925"}]},
         {title:"Policies", links:["Privacy","Terms","Cookies","Refunds","Accessibility"].map(label=>({label,href:"/"+label.toLowerCase()+"/"}))}
       ]}
       socials={[]} credit={{label:"MadeBeside",href:"#top",heart:false}}
-      copyright={`© ${new Date().getFullYear()} MadeBeside. All rights reserved.`}
+      copyright={`© ${year} MadeBeside. All rights reserved.`}
     />
     </Suspense>
   </>

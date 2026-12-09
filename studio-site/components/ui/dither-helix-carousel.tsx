@@ -3,6 +3,7 @@
 // Cylindrical photo gallery with axial blur and an ordered print-grain dissolve.
 import * as React from "react";
 
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 
 export interface DitherHelixItem {
@@ -530,7 +531,7 @@ export function DitherHelixCarousel({
   const galleryRef = React.useRef<HTMLElement>(null);
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
   const [active, setActive] = React.useState(Math.floor(items.length / 2));
-  const [reduced, setReduced] = React.useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const reduced = usePrefersReducedMotion();
   const [supported, setSupported] = React.useState(true);
   const [unavailable, setUnavailable] = React.useState<string[]>([]);
 
@@ -551,14 +552,6 @@ export function DitherHelixCarousel({
   const available = items.filter(item => !unavailable.includes(item.image));
   const wheelCount = reduced || !supported ? available.length : count;
   const sources = items.map((item) => item.image).join(" ");
-
-  React.useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const read = () => setReduced(query.matches);
-    read();
-    query.addEventListener("change", read);
-    return () => query.removeEventListener("change", read);
-  }, []);
 
   React.useEffect(() => {
     const gallery = galleryRef.current;

@@ -90,3 +90,29 @@ test('policy pages share the studio navigation and link to every policy and supp
   for(const href of ['/privacy/','/terms/','/cookies/','/refunds/','/accessibility/']) assert.ok(html.includes('href="'+href+'"'));
  }
 });
+
+test('the enhanced homepage exposes its real content and service and film links before JavaScript',async()=>{
+  const html=await (await worker.fetch(new Request(origin+'/'),{})).text();
+  const body=html.split('<body>')[1].replace(/<noscript>[\s\S]*?<\/noscript>/g,'');
+  assert.match(body,/<div id="root" data-prerendered\b/);
+  assert.match(body,/Toronto studio for film, photography and social content/);
+  assert.doesNotMatch(body,/adjusting spend|Client satisfaction rate/);
+  for(const route of Object.keys(pages).filter(path=>path.startsWith('/services/')).concat('/portfolio/altree-developments/','/portfolio/cravin-sim-golf/'))assert.ok(body.includes('href="'+route+'"'),route);
+});
+
+test('each case study identifies the three playable films and links back to a service',async()=>{
+  for(const slug of ['altree-developments','cravin-sim-golf']){
+    const url=origin+'/portfolio/'+slug+'/';
+    const html=await(await worker.fetch(new Request(url),{})).text();
+    const graph=JSON.parse(html.match(/<script type="application\/ld\+json" data-seo>([\s\S]*?)<\/script>/)[1])['@graph'];
+    const collection=graph.find(node=>node['@type']==='CreativeWorkSeries');
+    assert.equal(collection.hasPart.length,3);
+    for(const [i,film] of collection.hasPart.entries()){
+      assert.equal(film.url,url+'#film-choice-'+i);
+      assert.ok(html.includes('<figcaption>'+film.name));
+      assert.ok(film.contentUrl || film.embedUrl);
+      assert.match(film.duration,/^PT\d+S$/);
+    }
+    assert.match(html,/<dd><a href="\/services\//);
+  }
+});
