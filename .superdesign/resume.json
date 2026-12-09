@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "targets": {
+    "/": {
+      "targetKind": "existing-ui",
+      "projectId": "dc60f0c3-7d16-4207-90eb-5250414d76f2",
+      "activeDraftId": "831dc3a5-8425-4f72-9102-bc031ba729e0",
+      "designSystemPath": ".superdesign/design-system.md",
+      "referenceIds": [
+        "a2d8c27e-0c2c-491a-a800-1eadbff0577a",
+        "0ed0dd2f-1db4-4a10-844a-77835715cd41",
+        "identity-made-beside-960.webp"
+      ],
+      "brandAssets": {
+        "logo": {
+          "assetKey": "identity-made-beside-960.webp",
+          "url": "https://vgbujcuwptvheqijyjbe.supabase.co/storage/v1/object/public/hmac-uploads/projects/dc60f0c3-7d16-4207-90eb-5250414d76f2/brand-assets/identity-made-beside-960.webp/made-beside-960.webp",
+          "sourcePath": "web/identity/made-beside-960.webp"
+        }
+      },
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "client/cut/tokens.css"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "9e1281d3bc4e9f33059644a0f6729b277226b132800f853eebac9fdcafba1a01",
+        "client/cut/tokens.css": "28aff3a6129f365afdb9a66fec5b0efa134a140a2f750b2c083f6fe2121b54a1"
+      },
+      "drafts": [
+        {
+          "id": "831dc3a5-8425-4f72-9102-bc031ba729e0",
+          "version": 2,
+          "title": "Fresh composition study",
+          "description": "AI-generated reference-led study using image slots; final implemented visual source of truth is client/cut and local preview, not the study. Project imagery remains local."
+        }
+      ],
+      "implementationFiles": [
+        "client/cut/Site.jsx",
+        "client/cut/Home.jsx",
+        "client/cut/Secondary.jsx",
+        "client/cut/site.css",
+        "client/cut/secondary.css"
+      ],
+      "rejectedPresentation": "client/composed and client/editorial presentation. Never use as visual reference.",
+      "updatedAt": "2026-11-03T11:38:20.621Z",
+      "currentVisualAuthority": {
+        "kind": "user-supplied-images",
+        "date": "2026-11-03",
+        "files": [
+          "C:/Users/spenc/.codex/generated_images/01a19e39-87bf-7482-bcf5-afb1721e041c/exec-1fc4c745-910e-4696-89d0-8be8269ff90e.png",
+          "C:/Users/spenc/.codex/generated_images/01a19e39-87bf-7482-bcf5-afb1721e041c/this.png"
+        ],
+        "note": "Earlier generated draft is historical, not the current visual authority."
+      },
+      "motionImplementation": [
+        "client/cut/ScrollScenes.jsx",
+        "client/cut/flow.css",
+        "client/cut/Motion.jsx"
+      ]
+    }
+  }
+}

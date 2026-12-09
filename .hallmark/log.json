@@ -1,0 +1,26 @@
+[
+  {
+    "date": "2026-11-02",
+    "mode": "redesign",
+    "depth": "full",
+    "scope": "site",
+    "brand": "Made Beside",
+    "theme": "brand",
+    "shape": "continuous film to spatial work",
+    "signature": "one expanding film surface becomes the first project",
+    "waived": [
+      "49b",
+      "59"
+    ],
+    "review": {
+      "source": "subagent plus browser captures",
+      "findings": 6,
+      "resolved": 6
+    },
+    "verification": {
+      "tests": 105,
+      "renderFloorFailures": 0
+    },
+    "evidence": "C:/Users/spenc/Desktop/code/output/madebeside-revamp/final"
+  }
+]

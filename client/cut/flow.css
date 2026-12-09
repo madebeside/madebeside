@@ -1,0 +1,32 @@
+/* Hallmark · native scroll scene transitions · Made Beside */
+/* Critique: existing film apertures and curved green surfaces own the masks. */
+.flow-root{position:relative;background:var(--forest)}
+.flow-stage{position:relative}
+.flow-panel{background:var(--paper);min-width:0}
+.flow-surface{min-width:0}
+.flow-enabled .flow-stage{height:100svh;overflow:clip;isolation:isolate;background:var(--forest)}
+.flow-enabled .flow-panel{position:absolute;inset:0;min-height:100%;height:100%;overflow:clip;transform-origin:50% 50%;will-change:transform,clip-path}
+.flow-enabled .flow-surface{min-height:100svh;transform-origin:50% 50svh}
+.flow-enabled .flow-panel:has(.photo-hero),.flow-enabled .flow-panel:has(.cut-studio-opening){background:var(--forest)}
+.flow-enabled .flow-panel:has(.photo-work),.flow-enabled .flow-panel:has(.photo-cravin),.flow-enabled .flow-panel:has(.cut-project-opening),.flow-enabled .flow-panel:has(.cut-photography-opening){background:var(--ink)}
+.flow-enabled .flow-panel:has(.cut-close){background:var(--green)}
+.flow-enabled .cut-proof{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.flow-reading{background:var(--paper)}
+.flow-enabled .photo-work-collection{min-height:100svh}
+.flow-enabled .cut-project-primary:has(.is-playing),.flow-enabled .cut-service-detail-image:has(.is-playing){border-radius:0}
+.flow-enabled .cut-film.is-playing{max-height:100svh}
+.flow-enabled .photo-close-shape{transform:rotate(-8deg)}
+/* Native same-origin document transitions preserve ordinary links and Back. */
+@view-transition{navigation:auto}
+.cut-header{view-transition-name:brand-rail}
+::view-transition-group(root){animation-duration:780ms;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+::view-transition-old(root){animation:beside-route-out 780ms cubic-bezier(.65,0,.35,1) both}
+::view-transition-new(root){animation:beside-route-in 780ms cubic-bezier(.65,0,.35,1) both}
+::view-transition-group(brand-rail){animation:none}
+::view-transition-old(brand-rail){display:none}
+::view-transition-new(brand-rail){animation:none}
+@keyframes beside-route-out{from{transform:scale(1);opacity:1}to{transform:scale(.94) translateY(-3%);opacity:.5}}
+@keyframes beside-route-in{from{clip-path:ellipse(0% 0% at 75% 65%);transform:scale(1.06)}to{clip-path:ellipse(150% 150% at 75% 65%);transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.flow-root{background:var(--paper)}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+@supports(height:100dvh){.flow-enabled .flow-stage{min-height:100dvh;max-height:100dvh}}

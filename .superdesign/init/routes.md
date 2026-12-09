@@ -1,0 +1,2 @@
+# Public routes
+/ Home; /portfolio/ Work; /portfolio/{never-gets-old,altree-developments,cravin-sim-golf}/ Project; /portfolio/photography/ Photography; /capabilities/ Services; /services/{content-production,ongoing-content,campaign-creative-strategy,social-media-management}/ Service; /studio/ Studio; /contact/ Inquiry; /{privacy,terms,cookies,refunds,accessibility}/ Policy; unknown routes use shared not-found UI. Owner is preserved standalone /owner/. Existing redirects untouched.

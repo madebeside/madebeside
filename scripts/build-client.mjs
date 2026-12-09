@@ -23,4 +23,6 @@ for(const route of Object.keys(pages)){
  const markup=renderPage(route);
  await writeFile('web'+route+'index.html',template.replace('<div id="root"></div>','<div id="root"><!--app-start-->'+markup+'<!--app-end--></div>'));
 }
+// The public not-found document shares the new presentation and real navigation.
+await writeFile('web/404.html',template.replace('<div id="root"></div>','<div id="root"><!--app-start-->'+renderPage('/404/')+'<!--app-end--></div>').replace(/<title>[\s\S]*?<\/title>/,'<title>Address not found — Made Beside</title>').replace('</head>','<meta name="robots" content="noindex"></head>'));
 const {applySeo}=await import('./seo.mjs');await applySeo();

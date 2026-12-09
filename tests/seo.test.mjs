@@ -80,10 +80,10 @@ test('policy pages use the shared editorial footer with all site destinations',a
   const html=await(await worker.fetch(new Request(origin+route),{})).text();
   const footer=html.match(/<footer[\s\S]*?<\/footer>/)?.[0];
   assert.ok(footer,'footer on '+route);
-  assert.match(footer,/site-footer/);
+  assert.match(footer,/forest-footer/);
   for(const href of ['/portfolio/','/capabilities/','/studio/','/contact/','/privacy/','/terms/','/cookies/','/refunds/','/accessibility/'])assert.ok(footer.includes('href="'+href+'"'),route+' footer links to '+href);
   assert.match(footer,/hello@madebeside.com/);
-  assert.match(html,/aria-controls="site-nav"/);
+  assert.match(html,/aria-controls="mobile-links"/);
   assert.match(html,/class="editorial-policy"/);
   assert.doesNotMatch(html,/Send a hello|policy-dark-v3\.css/);
  }

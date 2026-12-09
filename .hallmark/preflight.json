@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-02",
+  "brand": "Made Beside",
+  "mode": "from-scratch presentation",
+  "preserve": [
+    "approved content",
+    "all actual media and collections",
+    "routes",
+    "contact integration",
+    "authentication",
+    "owner tools"
+  ],
+  "source": {
+    "palette": "client/cut/tokens.css:3",
+    "font": "client/cut/site.css",
+    "projects": "client/editorial/data.js",
+    "routes": "client/cut/Site.jsx"
+  },
+  "introduce": [
+    "entirely new public component tree",
+    "inverse registered film/type cuts",
+    "unequal moving media groups",
+    "ink Work composition",
+    "green diagonal contact aperture"
+  ],
+  "rejected": [
+    "previous layouts",
+    "section sequences",
+    "presentation architecture",
+    "old animation storyboard"
+  ],
+  "review": "independent review 3 findings; 3 resolved"
+}
