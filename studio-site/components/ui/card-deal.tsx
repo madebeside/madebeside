@@ -1,5 +1,6 @@
 "use client";
 
+import { usePrepareCardStrips } from "@/lib/use-prepare-card-strips";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 export type DealCard = {
@@ -151,6 +152,7 @@ export function CardDeal({
   className = "",
 }: Props) {
   const section = useRef<HTMLElement>(null);
+  const prepareStrips = usePrepareCardStrips(section);
   const panel = useRef<HTMLDivElement>(null);
   const settings = useRef({
     columns,
@@ -436,8 +438,10 @@ export function CardDeal({
                 data-strips
                 className="absolute inset-0 [transform-style:preserve-3d]"
               >
-                <Strip card={card} side={1} k={0} />
-                <Strip card={card} side={-1} k={0} />
+                {prepareStrips && <>
+                  <Strip card={card} side={1} k={0} />
+                  <Strip card={card} side={-1} k={0} />
+                </>}
               </div>
               <div
                 data-flat

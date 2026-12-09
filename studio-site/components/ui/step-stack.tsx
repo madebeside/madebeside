@@ -1,5 +1,6 @@
 "use client";
 
+import { usePrepareCardStrips } from "@/lib/use-prepare-card-strips";
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 export type Step = {
@@ -102,6 +103,7 @@ function Strip({ step, k }: { step: Step; k: number }) {
  */
 export function StepStack({ steps, marquee = "How It Works", length = 5, aspect = 1.12, radius = 24, tint = "#0a45ff", tintInk = "#ffffff", curl = 110, bounce = 0.5, children, marqueeClassName = "", className = "" }: Props) {
   const section = useRef<HTMLElement>(null);
+  const prepareStrips = usePrepareCardStrips(section);
   const panel = useRef<HTMLDivElement>(null);
   const settings = useRef({ aspect, curl, bounce });
   useEffect(() => {
@@ -291,7 +293,7 @@ export function StepStack({ steps, marquee = "How It Works", length = 5, aspect 
           {steps.map((step, i) => (
             <div key={i} data-step className="absolute top-0 left-0 will-change-transform [transform-style:preserve-3d]" style={{ visibility: "hidden", transformOrigin: "50% 0%" }}>
               <div className="absolute inset-0 [transform-style:preserve-3d]">
-                <Strip step={step} k={0} />
+                {prepareStrips && <Strip step={step} k={0} />}
               </div>
               <div className="absolute inset-0 overflow-hidden shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)]" style={{ borderRadius: "var(--radius)", visibility: "hidden" }}>
                 <Face step={step} />

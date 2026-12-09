@@ -796,26 +796,32 @@ export function DitherHelixCarousel({
     const FRONT = Math.floor(count / 2);
 
     let dirtyUntil = 0;
-    const wake = () => { dirtyUntil = performance.now() + 2000; };
+    let visible = true;
+    const wake = () => {
+      dirtyUntil = performance.now() + 2000;
+      if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw);
+    };
     const resize = () => {
       wake();
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
       if (!w || !h) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const pixelWidth = Math.round(w * dpr);
+      const pixelHeight = Math.round(h * dpr);
+      const needsTargets = !width || pixelWidth !== canvas.width || pixelHeight !== canvas.height;
       width = w;
       height = h;
       // Fit the orbit to narrow hero columns while keeping its full vertical reach.
       const minAspect = parseFloat(getComputedStyle(canvas).getPropertyValue("--spiral-min-aspect"));
       framing = minAspect > 0 ? Math.min(1, w / h / minAspect) : 1;
       focal = baseFocal * framing;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
+      if (!needsTargets) return;
+      canvas.width = pixelWidth;
+      canvas.height = pixelHeight;
       attach(canvas.width, canvas.height);
     };
-    resize();
-    const observer = new ResizeObserver(resize);
-    observer.observe(canvas);
+
 
     /** Screen placement for a given index in CSS pixels, together with its
         distance from the camera. The layout is columnar, so this is sufficient
@@ -935,11 +941,8 @@ export function DitherHelixCarousel({
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
 
-    let visible = true;
-    const visibility = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) wake(); });
-    visibility.observe(canvas);
     const draw = (now: number) => {
-      frame = requestAnimationFrame(draw);
+      frame = 0;
       if (!visible || document.hidden || !width || !height) return;
       if (entryStart && now - entryStart > ENTRY_SPIN_MS + 150 && now > dirtyUntil && !tween && Math.abs(goal - progress) < .001) return;
       const {
@@ -1106,12 +1109,22 @@ export function DitherHelixCarousel({
       gl.uniform1f(compositeU("uEntryScale"), 9.5);
       drawQuad();
       gl.activeTexture(gl.TEXTURE0);
+      frame = requestAnimationFrame(draw);
     };
-    frame = requestAnimationFrame(draw);
+    const visibility = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) wake();
+    });
+    visibility.observe(canvas);
+    document.addEventListener("visibilitychange", wake);
+    resize();
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvas);
 
     return () => {
       cancelAnimationFrame(frame);
       visibility.disconnect();
+      document.removeEventListener("visibilitychange", wake);
       observer.disconnect();
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
