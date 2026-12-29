@@ -14,30 +14,30 @@
   white-space:nowrap;
 }
 .hero .living-type > span:last-child::after{
-  content:"[you]";
+  content:"(you)";
   position:absolute;
   left:100%;
-  top:50%;
-  padding:0 .08em .16em .24em;
+  bottom:calc(13% - .19em);
+  padding:0 .08em 0 .32em;
   color:white;
-  font-size:max(13px,.255em);
+  font-size:max(11px,.19em);
   line-height:1.1;
   font-weight:600;
   letter-spacing:-.052em;
   opacity:0;
-  transform:translate(-45%,-42%);
+  transform:translateX(-45%);
   clip-path:inset(0 0 0 100%);
   transition:transform .44s cubic-bezier(.42,0,.18,1),clip-path .44s cubic-bezier(.42,0,.18,1),opacity .32s;
 }
 .hero .living-type:focus-visible{outline:2px solid var(--pale);outline-offset:6px}
 .hero .living-type:is(:hover,:focus-visible) > span:last-child::after{
-  transform:translate(0,-42%);
+  transform:translateX(0);
   clip-path:inset(0);
   opacity:1;
   transition-duration:.66s,.66s,.48s;
 }
 @media (hover:none){
-  .hero .living-type:focus > span:last-child::after{transform:translate(0,-42%);clip-path:inset(0);opacity:1}
+  .hero .living-type:focus > span:last-child::after{transform:translateX(0);clip-path:inset(0);opacity:1}
 }
 @media (prefers-reduced-motion:reduce){
   .hero .living-type > span:last-child::after{transition:none}
