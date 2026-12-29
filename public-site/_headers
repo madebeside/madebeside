@@ -81,3 +81,25 @@
 /robots.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: no-cache
+/services/real-estate-video-production/
+  Cache-Control: no-cache
+/services/commercial-video-production/
+  Cache-Control: no-cache
+/services/brand-photography/
+  Cache-Control: no-cache
+/services/social-media-content/
+  Cache-Control: no-cache
+/services/condo-development-video/
+  Cache-Control: no-cache
+/services/corporate-video-production/
+  Cache-Control: no-cache
+/services/real-estate-photography/
+  Cache-Control: no-cache
+/services/golf-videography/
+  Cache-Control: no-cache
+/insights/production-quote/
+  Cache-Control: no-cache
+/insights/photo-and-video-shot-list/
+  Cache-Control: no-cache
+/insights/social-video-brief/
+  Cache-Control: no-cache

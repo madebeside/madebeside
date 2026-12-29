@@ -1,3 +1,11 @@
+# Public search release · December 29, 2026
+
+The site now serves 39 canonical pages, including 12 services, 7 films, 2 client collections and 7 articles. The owner approved the Spencer Brooks founder credit. Pricing remains specific to each project. Use the current public-site export as the source of truth. The September notes below describe a retired implementation.
+
+Run `npm test` before deployment. Keep titles, metadata, social previews, structured data, internal links and sitemap entries aligned. Include a last modification date only for substantive edits. Preserve the root IndexNow verification file and submit only changed canonical URLs after a successful release.
+
+Film dates reflect the releases of the published cuts. The Cravin media match the production deployment of 31d7db3 on October 9. The 72-second Never Gets Old was uploaded with 4a90142 on December 28 Toronto time. The older 65-second Vimeo cut is different. The three Altree dates were carried forward from the previous release.
+
 # Made Beside SEO — September 29, 2026
 
 Preferred origin: https://madebeside.com. Business base: Toronto. Genuine service area: Toronto and the Greater Toronto Area. Business voice stays Made Beside, with no owner name or invented address, clients, results, prices or delivery promises.

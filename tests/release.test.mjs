@@ -10,7 +10,7 @@ const get = (path,init) => worker.fetch(new Request('https://madebeside.com' + p
 test('all public pages match the release, keep security policies and canonical paths', async () => {
   const xml = await (await get('/sitemap.xml')).text();
   const urls = [...xml.matchAll(/<loc>https:\/\/madebeside\.com(.*?)<\/loc>/g)];
-  assert.equal(urls.length,28);
+  assert.equal(urls.length,39);
   for (const [,path] of urls) {
     const page = await get(path);
     assert.equal(page.status,200,path);
@@ -49,4 +49,50 @@ test('full films, seeking across parts, suffix requests and invalid ranges', asy
     }
     assert.equal((await seek(source.length + '-')).status,416);
   }
+});
+test('public pages have unique search metadata, consistent entities and crawlable paths', async () => {
+  const xml = await (await get('/sitemap.xml')).text();
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+  const origin = 'https://madebeside.com';
+  const seen = new Set([origin+'/']);
+  const titles = new Set(), descriptions = new Set(), paths = new Map(), types = {};
+  assert.equal(new Set(urls).size,urls.length);
+  for (const url of urls) {
+    const path = new URL(url).pathname;
+    const html = await (await get(path)).text();
+    assert.equal(html.match(/<h1[ >]/g)?.length,1,path);
+    assert.ok(html.includes('<link rel="canonical" href="'+url+'">'),path);
+    assert.ok(html.includes('property="og:url" content="'+url+'"'),path);
+    assert.ok(!html.includes('noindex'),path);
+    assert.ok(html.includes('href="'+path+'#top">Back to top'),path);
+    const title = html.match(/<title>(.+?)<\/title>/)?.[1];
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert.ok(title && !titles.has(title),path);
+    assert.ok(description && !descriptions.has(description),path);
+    titles.add(title);
+    descriptions.add(description);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
+    assert.ok(graph.some(x=>x['@id']===url+'#page' && x.url===url),path);
+    for(const item of graph){
+      const type = item['@type'];
+      types[type] = (types[type]||0)+1;
+      if(type==='VideoObject'){
+        assert.ok(Number.isFinite(Date.parse(item.uploadDate)),url);
+        assert.ok(xml.includes('<video:content_loc>'+item.contentUrl+'</video:content_loc>'));
+        assert.ok(html.includes('src="'+item.contentUrl.slice(origin.length+1)+'"'));
+      }
+      if(type==='Article'||type==='Service'||type==='VideoObject') assert.equal(item.url,url);
+      if(type==='BreadcrumbList') assert.equal(item.itemListElement.at(-1).item,url);
+    }
+    const links = [...html.matchAll(/<a [^>]*?href="([^"]+)"/g)]
+      .map(m=>new URL(m[1],origin+'/')).filter(u=>u.origin===origin).map(u=>origin+u.pathname);
+    paths.set(url,links);
+    for(const link of links) assert.ok(urls.includes(link),url+' links to '+link);
+  }
+  for(const url of seen) for(const link of paths.get(url)) seen.add(link);
+  assert.equal(seen.size,urls.length);
+  assert.equal(types.VideoObject,7);
+  assert.equal(types.Service,12);
+  assert.equal(types.Article,7);
+  assert.equal((xml.match(/<video:publication_date>/g)||[]).length,7);
 });
