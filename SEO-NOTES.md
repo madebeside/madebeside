@@ -1,6 +1,8 @@
 # Public search release · December 29, 2026
 
-The site now serves 39 canonical pages, including 12 services, 7 films, 2 client collections and 7 articles. The owner approved the Spencer Brooks founder credit. Pricing remains specific to each project. Use the current public-site export as the source of truth. The September notes below describe a retired implementation.
+The site now serves 43 canonical pages, including 16 services, 7 films, 2 client collections and 7 articles. The owner approved the Spencer Brooks founder credit. Pricing remains specific to each project. Use the current public-site export as the source of truth. The September notes below describe a retired implementation.
+
+The agency offers marketing strategy, content strategy, graphic design and performance marketing alongside film, photography and social media. The agency plans and tests creative and reports on results. Clients or their media partners control advertising spend, buying and billing. Preserve the dedicated content strategy route and the Google verification file when updating the export.
 
 Run `npm test` before deployment. Keep titles, metadata, social previews, structured data, internal links and sitemap entries aligned. Include a last modification date only for substantive edits. Preserve the root IndexNow verification file and submit only changed canonical URLs after a successful release.
 

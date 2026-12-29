@@ -10,7 +10,7 @@ const get = (path,init) => worker.fetch(new Request('https://madebeside.com' + p
 test('all public pages match the release, keep security policies and canonical paths', async () => {
   const xml = await (await get('/sitemap.xml')).text();
   const urls = [...xml.matchAll(/<loc>https:\/\/madebeside\.com(.*?)<\/loc>/g)];
-  assert.equal(urls.length,39);
+  assert.equal(urls.length,43);
   for (const [,path] of urls) {
     const page = await get(path);
     assert.equal(page.status,200,path);
@@ -27,6 +27,21 @@ test('all public pages match the release, keep security policies and canonical p
   assert.equal((await get('/api/contact')).status,405);
   assert.match((await get('/owner/')).headers.get('X-Robots-Tag'), /noindex/);
   assert.equal((await get('/studio-v3.js')).status,200);
+});
+
+test('marketing services are linked from the homepage, listed in Services and selectable in the brief', async () => {
+  const home = await (await get('/')).text();
+  const list = await (await get('/capabilities/')).text();
+  const brief = await (await get('/contact/')).text();
+  for (const name of ['Marketing strategy','Content strategy','Graphic design','Performance marketing']) {
+    const path = '/services/' + name.toLowerCase().replaceAll(' ', '-') + '/';
+    assert.ok(home.includes('href="' + path + '"'));
+    assert.ok(list.includes('href="' + path + '"'));
+    assert.ok(brief.includes('name="services" value="' + name + '"'));
+    assert.equal((await get(path)).status, 200);
+  }
+  assert.equal((await get('/agency.css')).status, 200);
+  assert.match(home, /aria-label="The best things are always made beside you"/);
 });
 
 test('full films, seeking across parts, suffix requests and invalid ranges', async () => {
@@ -92,7 +107,7 @@ test('public pages have unique search metadata, consistent entities and crawlabl
   for(const url of seen) for(const link of paths.get(url)) seen.add(link);
   assert.equal(seen.size,urls.length);
   assert.equal(types.VideoObject,7);
-  assert.equal(types.Service,12);
+  assert.equal(types.Service,16);
   assert.equal(types.Article,7);
   assert.equal((xml.match(/<video:publication_date>/g)||[]).length,7);
 });

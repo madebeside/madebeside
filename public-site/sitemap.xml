@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
- <url><loc>https://madebeside.com/</loc><image:image><image:loc>https://madebeside.com/media/never-gets-old-3.webp</image:loc></image:image></url>
+ <url><loc>https://madebeside.com/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://madebeside.com/media/never-gets-old-3.webp</image:loc></image:image></url>
  <url><loc>https://madebeside.com/studio/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://madebeside.com/media/forest-hill-living-3.webp</image:loc></image:image></url>
  <url><loc>https://madebeside.com/portfolio/</loc><image:image><image:loc>https://madebeside.com/media/from-tee-to-shot-2.webp</image:loc></image:image></url>
  <url><loc>https://madebeside.com/insights/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://madebeside.com/media/sounds-of-luxury-1.webp</image:loc></image:image></url>
- <url><loc>https://madebeside.com/contact/</loc><image:image><image:loc>https://madebeside.com/media/tami-3.webp</image:loc></image:image></url>
+ <url><loc>https://madebeside.com/contact/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://madebeside.com/media/tami-3.webp</image:loc></image:image></url>
  <url><loc>https://madebeside.com/privacy/</loc></url>
  <url><loc>https://madebeside.com/terms/</loc></url>
  <url><loc>https://madebeside.com/refunds/</loc></url>
@@ -39,4 +39,8 @@
  <url><loc>https://madebeside.com/insights/production-quote/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://madebeside.com/media/tami-2.webp</image:loc></image:image></url>
  <url><loc>https://madebeside.com/insights/photo-and-video-shot-list/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://madebeside.com/media/forest-hill-living-1.webp</image:loc></image:image></url>
  <url><loc>https://madebeside.com/insights/social-video-brief/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://madebeside.com/media/from-tee-to-shot-1.webp</image:loc></image:image></url>
+ <url><loc>https://madebeside.com/services/marketing-strategy/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://madebeside.com/media/never-gets-old-2.webp</image:loc></image:image></url>
+ <url><loc>https://madebeside.com/services/content-strategy/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://madebeside.com/media/forest-hill-living-3.webp</image:loc></image:image></url>
+ <url><loc>https://madebeside.com/services/graphic-design/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://madebeside.com/media/inside-cravin-3.webp</image:loc></image:image></url>
+ <url><loc>https://madebeside.com/services/performance-marketing/</loc><lastmod>2026-12-29</lastmod><image:image><image:loc>https://madebeside.com/media/inside-cravin-1.webp</image:loc></image:image></url>
 </urlset>

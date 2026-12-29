@@ -35,7 +35,8 @@ export function createWorker(assets,renderPage,site){
   return {async fetch(request,env,ctx){
     const url=new URL(request.url);const now=Date.now();
     if(['madebeside.com','www.madebeside.com'].includes(url.hostname)&&(url.protocol!=='https:'||url.hostname!=='madebeside.com')){url.protocol='https:';url.hostname='madebeside.com';url.port='';return new Response(null,{status:308,headers:{...SECURITY,Location:url.href}});}
-    const redirects={'/approach':'/studio/','/services/content-strategy':'/services/campaign-creative-strategy/','/services/digital-marketing':'/services/campaign-creative-strategy/'};
+    const redirects={'/approach':'/studio/','/services/digital-marketing':'/services/campaign-creative-strategy/'};
+    if (!assets['/services/content-strategy/index.html']) redirects['/services/content-strategy']='/services/campaign-creative-strategy/';
     const destination=redirects[url.pathname.replace(/\/$/,'')];
     if(destination)return new Response(null,{status:301,headers:{...SECURITY,Location:destination+url.search}});
     if(env.DB&&now-lastCleanup>3600000){lastCleanup=now;const cleanup=inquiryStore(env).purge(now).catch(()=>{lastCleanup=0;console.error('Inquiry retention cleanup failed');});if(ctx?.waitUntil)ctx.waitUntil(cleanup);else await cleanup;}
