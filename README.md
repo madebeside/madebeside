@@ -1,34 +1,25 @@
 # Made Beside website
 
-The public homepage and five policy pages are built from `studio-site/`. The Worker continues to serve the existing portfolio, service pages, inquiry endpoint, and owner tools.
+The public release in `public-site/` serves [madebeside.com](https://madebeside.com). Its HTML, fonts, photos, films, hashed CSS and JavaScript are a matched export. Replace the whole folder when updating the export. Keep private project files and review copies out of the public repo.
 
 ## Run locally
 
-Use Node24 or newer and pnpm11:
+Use Node.js 24 or newer. The release build and tests require only Node.
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm build
-pnpm dev
+npm test
+npm run dev
 ```
 
-The local preview is served by `serve.mjs`. Its default port is4188. `pnpm dev:client` starts the Vite frontend for development. `pnpm test` runs all79 automated checks.
+The preview runs at http://127.0.0.1:4188 with local SQLite and storage. `npm run build` builds without testing. Older designs remain in the repository for reference. Their checks are available as `npm run test:legacy` with their original dependencies.
 
-## Release
+## Production
 
-This repository builds a Cloudflare Worker with static assets, not a GitHub Pages site. `pnpm build` generates `dist/assets` and `dist/server/index.js`. Deploy the complete generated `dist`, including its hidden `.openai` directory, through the existing website hosting setup. Source upload by itself does not deploy the website.
+The Cloudflare Workers build for `madebeside` deploys the Worker entry point and assets configured by `wrangler.jsonc`. Check the Workers Builds result for the main commit and verify the custom domain after publishing.
 
-Keep the existing database, storage, owner authentication and inquiry configuration when deploying. Production media remains in R2 and portfolio records remain in D1. Do not commit secrets or local runtime files. `wrangler.jsonc` retains the existing database binding. Review the hosting configuration for required R2, owner identity and email bindings before changing deployment providers.
+- `scripts/build.mjs` packages the public export and the existing owner dashboard files. Only public paths in the manifest are served as static pages and media.
+- `worker/release.js` applies the export's headers and redirects, serves the custom 404 and streams films from 4 MiB parts using byte ranges. Git keeps the original MP4 files intact.
+- `/studio/` is the public About page. `/owner/` and the existing portfolio and inquiry APIs retain their original access checks. Preserve the existing database, storage, authentication and email configuration. Keep credentials out of Git.
+- Public portfolio pages use the approved export. Dashboard edits do not rewrite these pages. The contact and newsletter controls compose email drafts. Visitors send them in their own mail app.
 
-## Current source
-
-- Homepage: `studio-site/components/home/Homepage.tsx`. Policy documents and shared policy styles are in `studio-site/public/`.
-- Supporting pages: `ArchivePages.jsx`, `ReferenceLayout.jsx`, `MadeRoom.jsx`, `aspen-pages.css`.
-- Brand dot fields and scribbles: `AspenGeometry.jsx`, `scribble-art.js`.
-- Service copy: `client/services.js`.
-- Motion: shared display-frame scheduler and Lenis. Reduced motion is supported; the deliberately sampled treatment is limited to hover effects.
-- Brand assets and local fonts: `web/identity` and `web/fonts`.
-
-Project films, metrics and reviews remain clearly labelled placeholders where real content has not been supplied. Add approved client work and quotes before presenting them as proof. Upload published media through the existing `/studio/` owner interface.
-
-Design and validation notes: `docs/aspen-supporting-pages.md`. Physical-device and production-network performance remain separate from the verified local browser checks. Older editions remain in Git history.
+To roll back, restore the previous successful Worker deployment or revert the release commit and check the resulting build.

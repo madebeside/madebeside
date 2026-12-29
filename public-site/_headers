@@ -1,0 +1,83 @@
+/*
+  Content-Security-Policy: default-src 'none'; base-uri 'self'; object-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; form-action mailto:; require-trusted-types-for 'script'; trusted-types 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+/mb-b053935b2a546486.css
+  Cache-Control: public, max-age=31536000, immutable
+/mb-41fca13108b1c7d3.js
+  Cache-Control: public, max-age=31536000, immutable
+/404.html
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache
+  Link: </fonts/Inter500.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </fonts/Inter600.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin, </fonts/Inter700.woff2>; rel=preload; as=font; type="font/woff2"; crossorigin
+/media/*
+  Cache-Control: public, max-age=86400
+/fonts/*
+  Cache-Control: public, max-age=86400
+/grain.png
+  Cache-Control: public, max-age=86400
+/studio/
+  Cache-Control: no-cache
+/portfolio/
+  Cache-Control: no-cache
+/insights/
+  Cache-Control: no-cache
+/contact/
+  Cache-Control: no-cache
+/privacy/
+  Cache-Control: no-cache
+/terms/
+  Cache-Control: no-cache
+/refunds/
+  Cache-Control: no-cache
+/cookies/
+  Cache-Control: no-cache
+/accessibility/
+  Cache-Control: no-cache
+/portfolio/never-gets-old/
+  Cache-Control: no-cache
+/portfolio/forest-hill-living/
+  Cache-Control: no-cache
+/portfolio/from-tee-to-shot/
+  Cache-Control: no-cache
+/portfolio/sounds-of-luxury/
+  Cache-Control: no-cache
+/portfolio/inside-cravin/
+  Cache-Control: no-cache
+/portfolio/tami/
+  Cache-Control: no-cache
+/portfolio/back-tees/
+  Cache-Control: no-cache
+/portfolio/altree-developments/
+  Cache-Control: no-cache
+/portfolio/cravin-sim-golf/
+  Cache-Control: no-cache
+/capabilities/
+  Cache-Control: no-cache
+/services/content-production/
+  Cache-Control: no-cache
+/services/ongoing-content/
+  Cache-Control: no-cache
+/services/social-media-management/
+  Cache-Control: no-cache
+/services/campaign-creative-strategy/
+  Cache-Control: no-cache
+/insights/a-round-in-53-seconds/
+  Cache-Control: no-cache
+/insights/reaction-shot/
+  Cache-Control: no-cache
+/insights/showing-a-room/
+  Cache-Control: no-cache
+/insights/sound-before-picture/
+  Cache-Control: no-cache
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: no-cache
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache

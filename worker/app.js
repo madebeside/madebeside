@@ -1,3 +1,4 @@
+import { releaseResponse } from './release.js';
 import { inquiryStore } from './store.js';
 import { portfolioRoute } from './portfolio.js';
 export const CONSENT_VERSION='2026-09-18-inquiry-v1';
@@ -29,7 +30,7 @@ async function notifyInquiry(env, entry) {
   }
 }
 
-export function createWorker(assets,renderPage){
+export function createWorker(assets,renderPage,site){
   let lastCleanup=0;let submissions=[];
   return {async fetch(request,env,ctx){
     const url=new URL(request.url);const now=Date.now();
@@ -37,8 +38,13 @@ export function createWorker(assets,renderPage){
     const redirects={'/approach':'/studio/','/services/content-strategy':'/services/campaign-creative-strategy/','/services/digital-marketing':'/services/campaign-creative-strategy/'};
     const destination=redirects[url.pathname.replace(/\/$/,'')];
     if(destination)return new Response(null,{status:301,headers:{...SECURITY,Location:destination+url.search}});
-    const portfolioResponse=await portfolioRoute(request,env);if(portfolioResponse)return portfolioResponse;
     if(env.DB&&now-lastCleanup>3600000){lastCleanup=now;const cleanup=inquiryStore(env).purge(now).catch(()=>{lastCleanup=0;console.error('Inquiry retention cleanup failed');});if(ctx?.waitUntil)ctx.waitUntil(cleanup);else await cleanup;}
+    if(site && !url.pathname.startsWith('/api/') && (!url.pathname.startsWith('/media/') || assets[url.pathname])){
+      const page=await releaseResponse(request,env,assets,site);
+      if(page)return page;
+    }
+    const portfolioResponse=await portfolioRoute(request,env);if(portfolioResponse)return portfolioResponse;
+
     if(url.pathname==='/api/contact'){
       if(request.method!=='POST')return json(405,{message:'Use the contact form to send an inquiry.'});
       if(request.headers.get('Origin')!==url.origin)return json(403,{message:'Please submit your note from this website.'});
