@@ -29,36 +29,6 @@
 .mb-inside .hero .slide .slideimg img[src$="forest-hill-living-2.webp"]{object-position:50% 36%}
 .mb-inside .hero .slide .slideimg img[src$="never-gets-old-1.webp"]{object-position:67% 50%}
 .mb-inside .hero .slide .slideimg img[src$="from-tee-to-shot-2.webp"]{object-position:center}
-@media(max-width:809.98px) and (min-height:601px),(max-width:629.98px){
- .mb-inside .hero{height:auto;min-height:max(100svh,568px);padding-top:84px}
-}
-@media(min-width:630px) and (max-width:809.98px) and (min-height:601px){
- .mb-inside .hero .herocore{padding-bottom:clamp(40px,8svh,96px)}
- .mb-inside .hero .heroabove{height:clamp(190px,32svh,330px)}
- .mb-inside .hero .living-type{margin-top:5svh}
-}
-@media(min-width:540px) and (max-width:629.98px) and (max-height:450px){
- .mb-inside .hero{min-height:max(328px,100svh);padding-top:72px;align-items:center}
- .mb-inside .hero .herocore{display:grid;grid-template-columns:53% 45%;gap:0 2%;align-items:center;padding:0}
- .mb-inside .hero .heroabove{display:contents}
- .mb-inside .hero .selector{position:relative;inset:auto;grid-column:2;grid-row:1;width:100%;height:clamp(164px,54svh,218px)}
- .mb-inside .hero .slidecopy h2{font-size:18px}
- .mb-inside .hero .slidecopy p{font-size:11px}
- .mb-inside .hero .heroactions{grid-column:2;grid-row:2;width:100%;position:static}
- .mb-inside .hero .living-type{grid-column:1;grid-row:1;font-size:8vw;margin:0;align-self:end}
- .inside-studio .hero .living-type{font-size:7vw}
- .mb-inside .hero .living-type>span:not(:last-child){font-size:3.5vw}
- .mb-inside .hero .agency-line{grid-column:1;grid-row:2;font-size:13px;margin:0}
-}
-
-@media(min-width:630px) and (max-width:1199.98px) and (max-height:600px){
- .mb-inside .hero .slidecopy{width:100%;height:68px;padding:0 16px;background:linear-gradient(transparent,#300d01cf)}
- .mb-inside .hero .slidecopy>a{top:7px;width:calc(100% - 32px)}
- .mb-inside .hero .slidecopy h2{font-size:clamp(18px,2.4vw,22px)}
- .mb-inside .hero .slidecopy p{font-size:11px}
- .mb-inside .hero .numbers{left:auto;right:12px;bottom:calc(100% + 10px);background:#300d0199;border-radius:24px;padding-left:12px}
-}
-
 @media(scripting:none){
  .mb-inside .hero :is(h1>span,.action span,.slidecopy h2,.slidecopy p,.slideimg img),.mb-inside #mast .navlist{animation:none!important;opacity:1}
  .mb-inside .hero .numbers,.mb-inside .burger{display:none}
