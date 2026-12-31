@@ -29,6 +29,22 @@ test('all public pages match the release, keep security policies and canonical p
   assert.equal((await get('/studio-v3.js')).status,200);
 });
 
+test('public pages share a static light opening and the original contact styling', async () => {
+  const xml = await (await get('/sitemap.xml')).text();
+  const routes = Array.from(xml.matchAll(/<loc>https:\/\/madebeside\.com(.*?)<\/loc>/g), m => m[1]);
+  for (const path of [...routes, '/missing-page/']) {
+    const page = await (await get(path)).text();
+    assert.match(page, /<link rel="stylesheet" href="theme-inner\.css"><link rel="stylesheet" href="theme\.css">/, path);
+    assert.doesNotMatch(page, /theme-toggle|src="theme\.js"|class="mb-grid"|madebeside-theme/, path);
+  }
+  for (const asset of ['theme.css', 'theme-inner.css', 'media/light-tile.svg']) {
+    assert.equal((await get('/' + asset)).status, 200, asset);
+  }
+  const style = await (await get('/theme.css')).text();
+  assert.match(style, /light-tile\.svg/);
+  assert.doesNotMatch(style, /theme-toggle|data-theme|#form\b|\.i-contact-form/);
+});
+
 test('marketing services are linked from the homepage, listed in Services and selectable in the brief', async () => {
   const home = await (await get('/')).text();
   const list = await (await get('/capabilities/')).text();

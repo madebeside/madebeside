@@ -1,0 +1,98 @@
+/* Each opening owns its stationary light. No fixed layer covers the scrolling chapters. */
+html:root {
+  color-scheme:light;
+  --orange:#ff540e;
+  --mist:#ffe5c2;
+  --cell:min(8.333333vw,25svh);
+}
+html:root :is(.hero,.i-hero,.i-top,.mb-opener,.inside-policy) {
+  --joint-x:50%;
+  --joint-y:calc(2 * var(--cell));
+  color:var(--ink);
+  background:
+    url(media/light-tile.svg) calc(50% + var(--cell) / 2) 0 / var(--cell) var(--cell),
+    radial-gradient(circle calc(1.55 * var(--cell)) at var(--joint-x) var(--joint-y),
+      #fff7b0,#ffab34 9%,#ff5400 26%,#ff8325 45%,#ffcb9e 66%,transparent),
+    #fff;
+}
+html:root .svc-hero {--joint-y:calc(3 * var(--cell))}
+html:root :is(.i-top,.mb-opener,.inside-policy,.i-hero) {
+  --joint-x:calc(50% + 3 * var(--cell));
+}
+@media (max-width:1049px) {
+  html:root {--cell:min(10vw,25svh)}
+}
+@media (max-width:619px) {
+  html:root {--cell:16.666667vw}
+  html:root :is(.i-top,.mb-opener,.inside-policy,.i-hero,.svc-hero) {
+    --joint-x:calc(50% + 2 * var(--cell));
+  }
+  html:root .svc-hero {--joint-y:calc(5 * var(--cell))}
+}
+
+/* Retain the original amber call button and espresso mark in the light navigation. */
+html:root #mast {color:var(--wine)}
+html:root #mast .brand img {filter:brightness(0) saturate(100%) invert(10%) sepia(38%) saturate(2494%) hue-rotate(343deg) brightness(83%)}
+html:root #mast.short,
+html:root #mast.open,
+html:root #mast.open #menu {
+  background:#fffffffa;
+  color:var(--ink);
+  box-shadow:0 4px 24px #21100710,inset 0 0 0 1px #28171010;
+}
+html:root #mast .burger {color:inherit}
+html:root #mast .burger:is(:hover,[aria-expanded=true]) {color:var(--accent);background:var(--mist)}
+html:root #mast #menu a:hover {color:var(--accent)}
+html:root :is(#mast a,.living-type,.action):focus-visible {outline-color:var(--accent)}
+@media(max-width:809.98px),(max-height:600px),(max-width:1024px) and (hover:none) {
+  html:root #mast.short:not(.open) {background:transparent;box-shadow:none}
+}
+
+/* Openings and Services. Keep white titles on photographic slides. */
+html:root :is(.hero,.i-hero,.i-top) .station {visibility:hidden}
+html:root .hero .agency-line {color:var(--ink)}
+html:root .hero h1.living-type > span:nth-child(n) {color:var(--ink)}
+html:root .hero h1.living-type > span:last-child {color:var(--orange)}
+html:root .hero .living-type > span:last-child::after {color:var(--ink)}
+html:root .heroactions .action {background:var(--wine);color:var(--pale)}
+html:root .svc-hero.hero {color:var(--ink);--sun:var(--orange)}
+html:root .svc-letter {color:#695049}
+html:root .svc-details::before {background:none}
+html:root .svc-count {color:var(--accent)}
+html:root .svc-count span {color:var(--ink)}
+
+/* Credits stay pinned underneath the following scenes. Keep their covers opaque,
+   including the Studio bio. Original chapter art provides the espresso interludes. */
+html:root .credits::before {
+  background:var(--echo) center / cover,linear-gradient(#ffedcf,var(--paper) 42%);
+}
+html:root .opening > .dark-panels {background:var(--wine)}
+html:root .opening > .mb-intro {background-color:var(--paper)}
+html:root .crew-flow::before {background-color:var(--paper)}
+html:root #work .film-face {
+  --film-index:var(--accent);
+  color:var(--ink);
+  background:radial-gradient(ellipse at 88% 5%,#ffe1b2,transparent 62%),var(--paper);
+}
+html:root #work .film-face::before {opacity:.032}
+html:root #work .film-copy p {color:var(--ink)}
+html:root #work .film-no,
+html:root #work .film-copy h3 span:not(.film-name) {color:var(--accent)}
+
+/* Only pricing uses the light panel. Contact inherits the original site styles. */
+html:root #pricing.i-pricing {
+  --field:#ffffffef;
+  --stroke:#b59b87;
+  --muted:#694b3b;
+  --sun:var(--accent);
+  --pale:var(--ink);
+  --in-line:#34100638;
+  color:var(--ink);
+  background:var(--tiles) center/cover,linear-gradient(145deg,#fffdf9,var(--paper) 72%,#ffebcc);
+}
+html:root #pricing::before {background:none}
+html:root #pricing :is(.i-title h2,.i-title p:not(.pixel-active),.i-pick,.i-offer-body>div:first-child,.i-tag) {color:var(--ink)}
+html:root #pricing .i-open strong.i-tag {color:var(--accent)}
+html:root #pricing .i-btn {background:none}
+html:root #pricing .i-offers article.i-open .i-btn > a.action {color:white;background:var(--wine)}
+html:root #pricing .i-offers article.i-open .i-btn > a.action::before {background:var(--mist)}

@@ -1,0 +1,42 @@
+/* Collection and project titles. Keep the original film stills and their crops. */
+html:root .inner-page :is(.i-top,.i-hero,.i-text,.i-list) {
+  --in-orange:var(--accent);
+}
+html:root .inner-page .i-hero h1 span:first-child {
+  background: none;
+  color: var(--orange);
+}
+html:root .inner-page .i-hero h1 span:last-child {text-shadow: none}
+html:root .inner-page :is(.i-strips, .i-badge) {background: var(--paper)}
+html:root .inner-page .i-links .action.black {
+  background: var(--ink);
+  color: var(--paper);
+}
+html:root .inner-page :is(.i-top a, .i-caption a):is(:hover, :focus-visible) {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-underline-offset: .2em;
+}
+html:root .inner-page :is(.i-caption a, .mb-opener > span) {color: var(--accent)}
+html:root .inner-page :is(.mb-opener h1, .i-top h1) {color: var(--orange)}
+html:root .inner-page .i-meta span {color: #655e5b}
+html:root .inner-page .i-meta div::after {background: #c9c5c3}
+
+html:root .inner-page :is(.mb-read, .policy-row, .mb-entry) p {
+  color: var(--ink);
+}
+html:root .inner-page :is(.mb-entry, .mb-next) span {color: var(--orange)}
+html:root .inner-page :is(.mb-entry, .mb-next):is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+
+/* Studio, contact and legal viewfinder accents. */
+html:root .mb-inside :is(.inside-policy, .mb-intro, .mb-address) em {
+  color: var(--orange);
+}
+html:root .mb-inside :is(.inside-policy, .mb-intro, .mb-address) .sights i {
+  border-color: var(--orange);
+}
+html:root .inside-contact .agency-line a:hover {color: var(--accent)}
+html:root .mb-inside .mb-address::before {color: rgb(255 75 8 / 6%)}
